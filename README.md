@@ -22,22 +22,22 @@ javac -d out src/Server.java src/Client.java
 java -cp out Server
 ```
 
-Once the server prints `Listening on 127.0.0.1:50555`, open a second terminal in the repository folder and run the client.
+Once the server prints `Listening on 127.0.0.1:50555`, open two more terminals in the repository folder and run the client in each one.
 
 ```sh
 java -cp out Client
 ```
 
-In the client terminal, type `First message` and press Enter. Wait for `Received: Echo: First message`, then send `Second message`. The server should show two `Received:` lines and a single `Accepted connection` line.
+In the first client terminal, type `Hello from client 1` and press Enter. Leave it connected while you send `Hello from client 2` in the other client terminal. Each client should receive an echo of its own message. The server should show two `Accepted connection` lines with different client ports.
 
-On macOS, press Ctrl+D at the start of an empty line in the client terminal to end input. Both programs then exit. Start the server again before the next session.
+On macOS, press Ctrl+D at the start of an empty line in the first client terminal to disconnect it. Send another message from the second client to verify that it still gets a reply. To finish, disconnect the second client with Ctrl+D and stop the server with Ctrl+C in the server terminal.
 
 ## Development roadmap
 
 1. **Project setup and Git repository (complete).** Git and JDK 21 are available, and the starter program compiles and runs.
 2. **TCP client-server connection (complete).** The Java client and server connected successfully from two terminals.
 3. **Bidirectional data transmission (complete).** Verified in two terminals that the server received a line from the client and echoed it back over the same TCP connection.
-4. **Continuous connections and multiple clients (in progress).** Keep one TCP connection open for multiple messages, then support multiple clients at once.
+4. **Continuous connections and multiple clients (in progress).** The server keeps client connections open for multiple messages and handles them concurrently. Run the three-terminal check to verify both behaviours.
 5. **Communication between physical devices.** Test the client and server on separate devices on a local network. The Samsung Galaxy J3 is an optional local-server experiment.
 6. **Encryption and authentication.** Use established security protocols and libraries to protect traffic and authenticate peers.
 7. **Network tunnelling and IP packet forwarding.** Carry IP packets through the tunnel and route them at the server.
