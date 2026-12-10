@@ -1,6 +1,5 @@
 import java.io.BufferedReader;
 import java.io.BufferedWriter;
-import java.io.EOFException;
 import java.io.IOException;
 import java.io.InputStreamReader;
 import java.io.OutputStreamWriter;
@@ -22,14 +21,13 @@ public class Server {
                          new OutputStreamWriter(connection.getOutputStream(), StandardCharsets.UTF_8))) {
                 System.out.println("Accepted connection from " + connection.getRemoteSocketAddress());
 
-                String message = reader.readLine();
-                if (message == null) {
-                    throw new EOFException("Client closed the connection before sending a message");
-                }
-                System.out.println("Received: " + message);
+                String message;
+                while ((message = reader.readLine()) != null) {
+                    System.out.println("Received: " + message);
 
-                writer.write("Echo: " + message + "\n");
-                writer.flush();
+                    writer.write("Echo: " + message + "\n");
+                    writer.flush();
+                }
             }
         }
     }

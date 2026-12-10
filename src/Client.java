@@ -13,17 +13,23 @@ public class Client {
              BufferedReader reader = new BufferedReader(
                      new InputStreamReader(connection.getInputStream(), StandardCharsets.UTF_8));
              BufferedWriter writer = new BufferedWriter(
-                     new OutputStreamWriter(connection.getOutputStream(), StandardCharsets.UTF_8))) {
+                     new OutputStreamWriter(connection.getOutputStream(), StandardCharsets.UTF_8));
+             BufferedReader terminal = new BufferedReader(
+                     new InputStreamReader(System.in, StandardCharsets.UTF_8))) {
             System.out.println("Connected to " + connection.getRemoteSocketAddress());
+            System.out.println("Type a message and press Enter.");
 
-            writer.write("Hello from the client\n");
-            writer.flush();
+            String message;
+            while ((message = terminal.readLine()) != null) {
+                writer.write(message + "\n");
+                writer.flush();
 
-            String reply = reader.readLine();
-            if (reply == null) {
-                throw new EOFException("Server closed the connection before replying");
+                String reply = reader.readLine();
+                if (reply == null) {
+                    throw new EOFException("Server closed the connection before replying");
+                }
+                System.out.println("Received: " + reply);
             }
-            System.out.println("Received: " + reply);
         }
     }
 }
