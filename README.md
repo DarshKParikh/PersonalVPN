@@ -34,7 +34,7 @@ The server prints `Received: Hello from the client`. The client prints `Received
 
 1. **Project setup and Git repository (complete).** Git and JDK 21 are available, and the starter program compiles and runs.
 2. **TCP client-server connection (complete).** The Java client and server connected successfully from two terminals.
-3. **Bidirectional data transmission (in progress).** Send a UTF-8 line from the client and echo it back from the server over the same connection.
+3. **Bidirectional data transmission (complete).** Verified in two terminals that the server received a line from the client and echoed it back over the same TCP connection.
 4. **Continuous connections and multiple clients.** Keep connections open and handle more than one client at a time.
 5. **Communication between physical devices.** Test the client and server on separate devices on a local network. The Samsung Galaxy J3 is an optional local-server experiment.
 6. **Encryption and authentication.** Use established security protocols and libraries to protect traffic and authenticate peers.
