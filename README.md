@@ -13,7 +13,7 @@ java -cp out Main
 
 The program should print `PersonalVPN setup OK`.
 
-### Local TCP connection
+### Local TCP message exchange
 
 Compile both programs from the repository folder, then start the server.
 
@@ -28,13 +28,13 @@ Once the server prints `Listening on 127.0.0.1:50555`, open a second terminal in
 java -cp out Client
 ```
 
-The client prints the server's address and port. The server prints the client's address and port. Both programs then exit. Start the server again before each run.
+The server prints `Received: Hello from the client`. The client prints `Received: Echo: Hello from the client`. Both programs then exit. Start the server again before each run.
 
 ## Development roadmap
 
 1. **Project setup and Git repository (complete).** Git and JDK 21 are available, and the starter program compiles and runs.
-2. **TCP client-server connection (in progress).** Run the Java server and client in two terminals and inspect the addresses and ports they report.
-3. **Bidirectional data transmission.** Send data from the client to the server and back.
+2. **TCP client-server connection (complete).** The Java client and server connected successfully from two terminals.
+3. **Bidirectional data transmission (in progress).** Send a UTF-8 line from the client and echo it back from the server over the same connection.
 4. **Continuous connections and multiple clients.** Keep connections open and handle more than one client at a time.
 5. **Communication between physical devices.** Test the client and server on separate devices on a local network. The Samsung Galaxy J3 is an optional local-server experiment.
 6. **Encryption and authentication.** Use established security protocols and libraries to protect traffic and authenticate peers.
