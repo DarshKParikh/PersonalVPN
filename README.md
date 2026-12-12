@@ -37,7 +37,7 @@ On macOS, press Ctrl+D at the start of an empty line in the first client termina
 1. **Project setup and Git repository (complete).** Git and JDK 21 are available, and the starter program compiles and runs.
 2. **TCP client-server connection (complete).** The Java client and server connected successfully from two terminals.
 3. **Bidirectional data transmission (complete).** Verified in two terminals that the server received a line from the client and echoed it back over the same TCP connection.
-4. **Continuous connections and multiple clients (in progress).** The server keeps client connections open for multiple messages and handles them concurrently. Run the three-terminal check to verify both behaviours.
+4. **Continuous connections and multiple clients (complete).** Verified that one connection carries multiple messages, two connected clients each get their own echo, and one client can keep exchanging messages after the other disconnects.
 5. **Communication between physical devices.** Test the client and server on separate devices on a local network. The Samsung Galaxy J3 is an optional local-server experiment.
 6. **Encryption and authentication.** Use established security protocols and libraries to protect traffic and authenticate peers.
 7. **Network tunnelling and IP packet forwarding.** Carry IP packets through the tunnel and route them at the server.
